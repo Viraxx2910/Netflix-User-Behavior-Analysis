@@ -358,26 +358,51 @@ plt.savefig(
 
 plt.show()
 
-# -----------------------------------
+# ----------------------------------
 # 6. HEATMAP CORRELATION
-# -----------------------------------
+# ----------------------------------
 
 numeric_df = df.select_dtypes(include=['int64', 'float64'])
 
-plt.figure(figsize=(8,5))
+# Correlation Matrix
+corr_matrix = numeric_df.corr()
+
+plt.figure(figsize=(10, 6))
 
 sns.heatmap(
-    numeric_df.corr(),
-    annot=True,
-    cmap='coolwarm'
+    corr_matrix,
+    annot=True,               # Show correlation values
+    fmt=".2f",                # Display only 2 decimal places
+    cmap="RdYlBu_r",          # Professional color palette
+    linewidths=1.5,           # Cell borders
+    linecolor="white",
+    square=True,              # Square cells
+    cbar_kws={"label": "Correlation Coefficient"},
+    annot_kws={
+        "size": 11,
+        "weight": "bold",
+        "color": "black"
+    },
+    vmin=-1,
+    vmax=1
 )
 
-plt.title("Correlation Heatmap")
+plt.title(
+    "Netflix Dataset Correlation Heatmap",
+    fontsize=18,
+    fontweight="bold",
+    pad=20
+)
+
+plt.xticks(rotation=30, ha='right', fontsize=11)
+plt.yticks(rotation=0, fontsize=11)
 
 plt.tight_layout()
 
 plt.savefig(
-    r"C:\Users\admin\Documents\Netflix_User_Behavior_Analysis\Screenshots\correlation_heatmap.png"
+    r"C:\Users\admin\Documents\Netflix_User_Behavior_Analysis\Screenshots\correlation_heatmap.png",
+    dpi=300,
+    bbox_inches="tight"
 )
 
 plt.show()
